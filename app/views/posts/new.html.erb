@@ -1,0 +1,13 @@
+<div>
+<%= form_with model: @post do |form| %>
+<%= form.label :title, "Title:" %>
+<%= form.text_field :title %>
+<br>
+<br>
+<%= form.label :body, "Body:" %>
+<%= form.text_field :body %>
+
+<br><br>
+<%= form.submit "Post!" %>
+<% end %>
+</div>

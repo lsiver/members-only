@@ -1,0 +1,19 @@
+<h1> All Posts </h1>
+
+<% @posts.each do |post| %>
+    <article>
+        <h2><%= post.title %></h2>
+        <p><%= post.body %></p>
+
+        <% if user_signed_in? %>
+        <p><strong>Author:</strong> <%= post.user.name %></p>
+        <% else %>
+        <p><em>Author: anonymous</em></p>
+        <% end %>
+        <hr>
+    </article>
+
+<% end %>
+<%= link_to "Sign in", new_user_session_path %>
+<br>
+<%= link_to "Sign out", destroy_user_session_path, data: {turbo_method: :delete }%>
